@@ -8,6 +8,8 @@
     "empty": "暂无即将到来的消息提醒。",
     "headerLabel": "消息提醒",
     "headerLabelCount": "消息提醒（{{count}}）",
+    "hubUpdateDescription": "请将 agent-wechat Hub 更新到 4.15.0 或更高版本。",
+    "hubUpdateTitle": "提醒功能需要更新版本的 agent-wechat Hub",
     "invalidTime": "请选择有效的未来日期和时间。",
     "loading": "正在从微信加载提醒…",
     "messageNotFound": "在此会话的聊天记录中找不到该消息。",
@@ -183,6 +185,8 @@
     "unavailable": "不可用"
   },
   "officialAccounts": {
+    "hubUpdateDescription": "请将 agent-wechat Hub 更新到 4.17.0 或更高版本。",
+    "hubUpdateTitle": "公众号需要更新版本的 agent-wechat Hub",
     "title": "公众号",
     "heading": "公众号",
     "feedHeading": "最新文章",
@@ -2733,6 +2737,8 @@
     "statusDialogTitle": "24 小时状态",
     "statusEmptyHint": "分享你未来 24 小时的动态。",
     "statusExpiresAt": "{{time}} 过期",
+    "statusHubUpdateDescription": "请将 agent-wechat Hub 更新到 4.17.0 或更高版本。",
+    "statusHubUpdateTitle": "状态需要更新版本的 agent-wechat Hub",
     "statusIconHeading": "选择状态",
     "statusLoading": "正在加载状态…",
     "statusLoadingIcons": "正在加载状态图标…",
@@ -2839,6 +2845,7 @@
   },
   "omniSearch": {
     "alreadyInFriends": "已是好友",
+    "hubUpdateScope": "搜索{{scope}}需要更新版本的 agent-wechat Hub。请将 Hub 更新到 {{version}} 或更高版本。",
     "clearQuery": "清除搜索",
     "favoritesNotSynced": "同步收藏以搜索全部内容",
     "favoritesStillSyncing_other": "{{count}} 条收藏仍在同步",
