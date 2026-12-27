@@ -1,5 +1,26 @@
 # @agent-wechat/desktop
 
+## 4.18.1
+
+### Patch Changes
+
+- [#1570](https://github.com/thisnick/agent-wechat/pull/1570) [`e5f75a1`](https://github.com/thisnick/agent-wechat/commit/e5f75a1cf3a90e5c72452d8898fc6c2fae86640f) Thanks [@thisnick](https://github.com/thisnick)! - Interrupted large-file uploads now continue automatically after a daemon restart or crash using the same reservation, so recipients see one completed file instead of an unfinished notice. Automatic continuation stops after 3 hours, after 3 attempts, or if the prepared file is missing or changed (`needs_review`), while refused reservations stay `failed` without reserving again. Cancelling or signing out marks a queued upload `cancelled` and a running one `needs_review`, and manual retries are unaffected by the 3-hour window.
+
+- [#1577](https://github.com/thisnick/agent-wechat/pull/1577) [`78223ba`](https://github.com/thisnick/agent-wechat/commit/78223ba5f12c8c2a60637b371f70f9dc16062249) Thanks [@thisnick](https://github.com/thisnick)! - Make `http://`, `https://`, and `www.` web addresses clickable inline inside plain-text chat messages, replies, pending sends, forwarded chat-history viewer items, Group Notes, translations, and voice transcripts while keeping visible text exact and leaving previews and notifications plain.
+
+  Chat bubbles, previews and notifications also draw an emoji code that directly follows an address, such as `https://example.com/docs[OK]`.
+
+- [#1584](https://github.com/thisnick/agent-wechat/pull/1584) [`83ed522`](https://github.com/thisnick/agent-wechat/commit/83ed522d7987530a9780d50ea261ddb9cfcc1afd) Thanks [@thisnick](https://github.com/thisnick)! - The daemon now raises its own limit on open files when it starts. On macOS, the desktop app's hub started with a limit of 256, which one signed-in account could use up while the app loaded chats and contacts. The hub then failed requests with `profile_unavailable` or `operation_failed` and stopped answering, including `GET /health`, until the app was restarted.
+
+- [#1581](https://github.com/thisnick/agent-wechat/pull/1581) [`079dc80`](https://github.com/thisnick/agent-wechat/commit/079dc80a12fd8c3d0888ecb91f15480b1491008c) Thanks [@thisnick](https://github.com/thisnick)! - Keep the "Marked unread here, but could not notify other devices." warning when an update for the same chat arrives while it is being marked unread, and keep Retry available when retrying fails. Both could disappear while other devices still showed the chat as read.
+
+- [#1571](https://github.com/thisnick/agent-wechat/pull/1571) [`54d75c4`](https://github.com/thisnick/agent-wechat/commit/54d75c40eaaefcf81607e01447194c2933740bdd) Thanks [@zzojin](https://github.com/zzojin)! - Reloading the app, reconnecting or returning to the window no longer marks the last open chat as read while it isn't on screen, such as when Favorites, Moments or Official Accounts is showing, or when another window has focus. It is marked read once the chat is on screen again.
+
+- [#1575](https://github.com/thisnick/agent-wechat/pull/1575) [`59b8943`](https://github.com/thisnick/agent-wechat/commit/59b8943c28ee3213143dd8fb4d1a30c8992ae500) Thanks [@thisnick](https://github.com/thisnick)! - Show a single neutral update notice instead of repeated error cards and dead-end retry buttons when a feature's collection route is missing on an older agent-wechat hub (plain HTTP 404). Official Accounts, personal Status on the Me screen, Message Reminders, and OmniSearch now explain which hub version is needed and recover cleanly when refreshed after an upgrade, while keeping existing error banners and Retry for network failures, 5xx errors, coded 404s, and missing individual items.
+
+- Updated dependencies [[`78223ba`](https://github.com/thisnick/agent-wechat/commit/78223ba5f12c8c2a60637b371f70f9dc16062249), [`079dc80`](https://github.com/thisnick/agent-wechat/commit/079dc80a12fd8c3d0888ecb91f15480b1491008c), [`59b8943`](https://github.com/thisnick/agent-wechat/commit/59b8943c28ee3213143dd8fb4d1a30c8992ae500)]:
+  - @agent-wechat/client-ui@0.22.1
+
 ## 4.18.0
 
 ### Minor Changes

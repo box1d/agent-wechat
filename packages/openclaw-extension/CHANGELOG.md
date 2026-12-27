@@ -1,5 +1,7 @@
 # @agent-wechat/wechat
 
+## 4.18.1
+
 ## 4.18.0
 
 ### Patch Changes

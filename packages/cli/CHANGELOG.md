@@ -1,5 +1,13 @@
 # @agent-wechat/cli
 
+## 4.18.1
+
+### Patch Changes
+
+- [#1570](https://github.com/thisnick/agent-wechat/pull/1570) [`e5f75a1`](https://github.com/thisnick/agent-wechat/commit/e5f75a1cf3a90e5c72452d8898fc6c2fae86640f) Thanks [@thisnick](https://github.com/thisnick)! - Interrupted large-file uploads now continue automatically after a daemon restart or crash using the same reservation, so recipients see one completed file instead of an unfinished notice. Automatic continuation stops after 3 hours, after 3 attempts, or if the prepared file is missing or changed (`needs_review`), while refused reservations stay `failed` without reserving again. Cancelling or signing out marks a queued upload `cancelled` and a running one `needs_review`, and manual retries are unaffected by the 3-hour window.
+
+- [#1584](https://github.com/thisnick/agent-wechat/pull/1584) [`83ed522`](https://github.com/thisnick/agent-wechat/commit/83ed522d7987530a9780d50ea261ddb9cfcc1afd) Thanks [@thisnick](https://github.com/thisnick)! - The daemon now raises its own limit on open files when it starts. On macOS, the desktop app's hub started with a limit of 256, which one signed-in account could use up while the app loaded chats and contacts. The hub then failed requests with `profile_unavailable` or `operation_failed` and stopped answering, including `GET /health`, until the app was restarted.
+
 ## 4.18.0
 
 ### Minor Changes
